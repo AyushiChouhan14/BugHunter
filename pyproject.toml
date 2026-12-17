@@ -1,0 +1,50 @@
+[project]
+name = "bughunter"
+version = "0.1.0"
+description = "Autonomous bug-fixing agent for Python repositories"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Ayushi" }]
+dependencies = [
+    "pydantic>=2.6",
+    "langgraph>=0.2.40",
+    "litellm>=1.50",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8"]
+viewer = ["streamlit>=1.39"]
+
+[project.scripts]
+bughunter = "bughunter.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+bughunter = ["prompts/*.md", "sandbox/Dockerfile"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "benchmark", "viewer", "examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["benchmark", "bughunter", "samplelib", "tests"]
+
+[tool.ruff.lint.per-file-ignores]
+# Generated task bodies are produced by the injector.
+"benchmark/tasks/**" = ["E501"]

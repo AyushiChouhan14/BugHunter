@@ -1,0 +1,11 @@
+{
+  "id": "task_001",
+  "repo": "benchmark/fixtures/samplelib",
+  "fixture_hash": "f621aace966dbc1c03e56d38080a53b5d141800395f3fe1f0f9e257148715349",
+  "mutation": "flip_compare",
+  "file": "samplelib/ops.py",
+  "lineno": 7,
+  "description": "flip_compare Gt -> Lt",
+  "hidden_test": "test_is_positive",
+  "visible_test": "tests/test_ops.py"
+}

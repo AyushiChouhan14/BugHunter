@@ -1,0 +1,20 @@
+---
+description: Build rules for the Bug Hunter coding agent
+alwaysApply: true
+---
+
+You are helping build "Bug Hunter": an autonomous bug-fixing agent for Python repos.
+
+STACK: Python 3.11, LangGraph, LiteLLM, Pydantic v2, Docker, pytest, ruff, Streamlit.
+
+RULES:
+- All LLM calls go through src/bughunter/llm.py. Track tokens and step counts.
+- Tools are the ONLY way the agent touches the repo. Every tool: Pydantic-validated args, path sandboxing (no escaping repo root), truncated outputs.
+- Never run repo code outside the Docker sandbox runner. Network is disabled in the sandbox.
+- apply_patch must reject edits to existing test files and report why.
+- Patches are unified diffs, kept minimal. No whole-file rewrites.
+- Hard caps from config.py: tool calls per phase, patch attempts, tokens, wall-clock time.
+- Save the full trajectory (every tool call and result) for every run.
+- No hardcoded secrets. GitHub token comes from environment and is used only on repos the user owns.
+- Tests never call real LLMs: use FakeLLM scripted with tool calls.
+- Type hints, small functions, docstrings explaining WHY.

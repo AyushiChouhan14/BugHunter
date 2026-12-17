@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.env
+*.egg-info/
+dist/
+build/
+runs/
+.DS_Store
+benchmark/results/*.csv
+benchmark/results/*.json
+!benchmark/results/.gitkeep

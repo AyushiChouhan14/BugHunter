@@ -1,0 +1,11 @@
+{
+  "id": "task_014",
+  "repo": "benchmark/fixtures/samplelib",
+  "fixture_hash": "f621aace966dbc1c03e56d38080a53b5d141800395f3fe1f0f9e257148715349",
+  "mutation": "off_by_one_slice",
+  "file": "samplelib/ops.py",
+  "lineno": 59,
+  "description": "off_by_one slice",
+  "hidden_test": "test_middle",
+  "visible_test": "tests/test_ops.py"
+}

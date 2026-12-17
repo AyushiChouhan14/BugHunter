@@ -1,0 +1,11 @@
+{
+  "id": "task_029",
+  "repo": "benchmark/fixtures/samplelib",
+  "fixture_hash": "f621aace966dbc1c03e56d38080a53b5d141800395f3fe1f0f9e257148715349",
+  "mutation": "change_default",
+  "file": "samplelib/ops.py",
+  "lineno": 120,
+  "description": "change_default width 4 -> 5",
+  "hidden_test": "test_pad",
+  "visible_test": "tests/test_ops.py"
+}
